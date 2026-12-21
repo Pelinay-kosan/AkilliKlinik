@@ -1,0 +1,62 @@
+AKILLI KLİNİK YÖNETİM SİSTEMİ - KURULUM NOTU
+============================================
+
+Bu klasör, kurulum gerektirmeyen bir paket içerir. .NET ve DevExpress
+uygulamanın içinde gelir; ayrıca kurmanız gerekmez.
+
+1) GEREKSİNİMLER
+   - Windows 10 veya 11 (64 bit)
+   - SQL Server Express LocalDB (aşağıya bakın)
+   - Yapay zekâ özellikleri için internet bağlantısı (isteğe bağlı)
+
+2) SQL SERVER LOCALDB KURULUMU (bilgisayarda yoksa)
+   Visual Studio kuruluysa LocalDB büyük olasılıkla zaten vardır.
+   Kontrol: Komut İstemi'ni açıp "sqllocaldb info" yazın.
+   "MSSQLLocalDB" görünüyorsa bu adımı atlayın.
+
+   Yoksa:
+   a. Microsoft'un "SQL Server 2022 Express" indirme sayfasından
+      yükleyiciyi indirin.
+   b. Yükleyicide "Medya İndir" (Download Media) seçeneğini seçin.
+   c. "LocalDB" paketini işaretleyip indirin (SqlLocalDB.msi, ~50 MB).
+   d. SqlLocalDB.msi dosyasını çalıştırıp kurulumu tamamlayın.
+
+3) UYGULAMAYI AÇMA
+   - Bu klasörü bilgisayarda istediğiniz bir yere kopyalayın
+     (ör. Masaüstü).
+   - "Uygulama" klasöründeki AkilliKlinik.exe dosyasına çift tıklayın.
+   - İlk açılışta "AkilliKlinikDB veritabanı bulunamadı" sorusu gelir.
+     "Evet" deyin; veritabanı ve demo verisi yaklaşık 10 saniyede kurulur.
+   - Sonraki açılışlarda bu soru gelmez.
+
+4) DEMO HESAPLAR (hepsinin şifresi: Demo123!)
+   - Yönetici : selin.aydin@klinik.com
+   - Doktor   : mehmet.yilmaz@klinik.com
+   - Hasta    : pelin.yildiz@klinik.com
+   Yeni hasta hesabı giriş ekranındaki "Hasta olarak kayıt olun" bağlantısıyla açılabilir.
+   Doktor ve asistan hesaplarını yönetici açar.
+
+5) BAĞLANTI AYARI (LocalDB yerine başka SQL Server kullanılacaksa)
+   "Uygulama" klasöründeki AkilliKlinik.dll.config dosyasını Not
+   Defteri ile açın ve connectionString değerini değiştirin.
+   Varsayılan:
+     Server=(localdb)\MSSQLLocalDB;Database=AkilliKlinikDB;Integrated Security=True;TrustServerCertificate=True
+   SQL Server Express örneği:
+     Server=.\SQLEXPRESS;Database=AkilliKlinikDB;Integrated Security=True;TrustServerCertificate=True
+
+6) YAPAY ZEKÂ
+   - Yapay zekâ özellikleri Google Gemini kullanır ve internet ister.
+   - Pakette API anahtarı YOKTUR. Anahtar girilmezse uygulama
+     çevrimdışı öneri moduyla çalışmaya devam eder.
+   - Anahtar girmek için: Yönetici ile giriş > Sistem > Yapay zekâ ayarı.
+     Anahtar yalnızca o bilgisayarda saklanır.
+   - Gizlilik gereği yapay zekâya hasta adı, T.C. kimlik no ve telefon
+     gönderilmez.
+
+7) SORUN GİDERME
+   - "Veritabanına bağlanılamadı": LocalDB kurulu değil ya da bağlantı
+     ayarı yanlış. 2. ve 5. adımlara bakın.
+   - Hata ayrıntıları %AppData%\AkilliKlinik klasöründeki hatalar.log
+     dosyasına yazılır.
+   - Demo verisini baştan kurmak için: Yönetici > Sistem >
+     "Demo verisini sıfırla".

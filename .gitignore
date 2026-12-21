@@ -9,3 +9,5 @@ TestResults/
 *.bak_*
 _yedek_*/
 *.log
+yapayzeka.json
+*.bak

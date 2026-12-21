@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>AkilliKlinik.UI</RootNamespace>
+    <AssemblyName>AkilliKlinik</AssemblyName>
+    <!-- Ekran ölçeği %125/%150 olan bilgisayarlar için: SystemAware ile Windows pencereyi germez, yazılar net kalır.
+         Sabit piksel boyutları Helpers/Olcek.cs ölçeğe göre büyütür; böylece harflerin altı kesilmez. -->
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <!-- Kodla oluşturulan formlarda null uyarılarını azaltmak için -->
+    <NoWarn>$(NoWarn);CS8618;CS8622</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- DevExpress kurulumu yerel NuGet kaynağını ("DevExpress 26.1 Local") otomatik ekler -->
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SQL scriptleri programın yanına kopyalanır: ilk açılışta veritabanı otomatik kurulabilsin -->
+    <None Include="..\Database\*.sql" Link="Database\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AkilliKlinik.BLL\AkilliKlinik.BLL.csproj" />
+  </ItemGroup>
+
+</Project>

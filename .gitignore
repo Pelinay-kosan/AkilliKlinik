@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Yerel yedekler
+*.bak_*
+_yedek_*/
+*.log

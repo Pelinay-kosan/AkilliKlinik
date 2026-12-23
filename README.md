@@ -87,6 +87,16 @@ Hasta şikâyetini yazar, sistem uygun polikliniği önerir; doktor muayene ve r
 
 Bağımlılık yönü: **UI → BLL → DAL → Entities**. Arayüz veritabanına doğrudan erişmez.
 
+## Veritabanı şeması
+
+30 tablo, 3. normal form. Şemalar `Database/` betiklerinden üretildi: kutularda tüm alanlar ve SQL tipleri, (PK)/(FK) işaretleri ve kaz ayağı ilişkiler var. Tipin sonundaki `?` alanın boş bırakılabildiğini gösterir.
+
+![Veritabanı şeması](docs/veritabani/sema_tum.png)
+
+Modül modül daha okunaklı hâlleri: [kullanıcı, hasta, asistan](docs/veritabani/sema_kullanici_hasta_asistan.png) · [poliklinik, doktor, triyaj](docs/veritabani/sema_doktor_poliklinik_triyaj.png) · [randevu, muayene, reçete](docs/veritabani/sema_randevu_muayene_recete.png) (SVG sürümleri aynı klasörde).
+
+Sunum hazırlığı için soru–cevap notu: [docs/Sunum_Soru_Cevap.md](docs/Sunum_Soru_Cevap.md) (kullanılan DevExpress bileşenleri dahil).
+
 Proje raporu: [docs/rapor/AkilliKlinik_Proje_Raporu.pdf](docs/rapor/AkilliKlinik_Proje_Raporu.pdf). Kurulum notu: [docs/KURULUM.txt](docs/KURULUM.txt).
 
 UML diyagramları `docs/uml/` klasöründedir: [use-case](docs/uml/usecase.png), [sınıf](docs/uml/sinif.png), [etkinlik](docs/uml/aktivite.png), [sıralama](docs/uml/sekans.png), [etkileşim](docs/uml/etkilesim.png), [ER](docs/uml/er.png), [GANT](docs/uml/gantt.png).

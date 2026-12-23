@@ -95,6 +95,8 @@ Bağımlılık yönü: **UI → BLL → DAL → Entities**. Arayüz veritabanın
 
 Modül modül daha okunaklı hâlleri: [kullanıcı, hasta, asistan](docs/veritabani/sema_kullanici_hasta_asistan.png) · [poliklinik, doktor, triyaj](docs/veritabani/sema_doktor_poliklinik_triyaj.png) · [randevu, muayene, reçete](docs/veritabani/sema_randevu_muayene_recete.png) (SVG sürümleri aynı klasörde).
 
+Tanıtım videosu (4 dk, tüm roller): [docs/video/AkilliKlinik_Demo.mp4](docs/video/AkilliKlinik_Demo.mp4)
+
 Sunum hazırlığı için soru–cevap notu: [docs/Sunum_Soru_Cevap.md](docs/Sunum_Soru_Cevap.md) (kullanılan DevExpress bileşenleri dahil).
 
 Proje raporu: [docs/rapor/AkilliKlinik_Proje_Raporu.pdf](docs/rapor/AkilliKlinik_Proje_Raporu.pdf). Kurulum notu: [docs/KURULUM.txt](docs/KURULUM.txt).

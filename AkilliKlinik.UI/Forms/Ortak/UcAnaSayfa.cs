@@ -83,7 +83,7 @@ public class UcAnaSayfa : XtraUserControl, IYenilenebilir
 
         DuyurulariGoster();
 
-        foreach (Control c in _kutular.Controls) c.Dispose();
+        foreach (Control c in _kutular.Controls.Cast<Control>().ToList()) c.Dispose();
         _kutular.Controls.Clear();
         try
         {
@@ -99,7 +99,7 @@ public class UcAnaSayfa : XtraUserControl, IYenilenebilir
     /// <summary>Kullanıcının rolüne yönelik yayındaki duyurular (en fazla 3), acil olanlar üstte.</summary>
     private void DuyurulariGoster()
     {
-        foreach (Control c in _duyurular.Controls) c.Dispose();
+        foreach (Control c in _duyurular.Controls.Cast<Control>().ToList()) c.Dispose();
         _duyurular.Controls.Clear();
         var liste = new DuyuruManager().Yayindakiler().OrderByDescending(d => d.Onem).ThenByDescending(d => d.BaslangicTarihi).Take(3).ToList();
         for (int i = liste.Count - 1; i >= 0; i--)

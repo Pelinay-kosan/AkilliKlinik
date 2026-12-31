@@ -203,7 +203,7 @@ public class UcDashboard : UcTemel
 
     private void KutulariDoldur(DashboardVerisi d, List<DurumSayiDto> dagilim)
     {
-        foreach (Control c in _kutular.Controls) c.Dispose();
+        foreach (Control c in _kutular.Controls.Cast<Control>().ToList()) c.Dispose();
         _kutular.Controls.Clear();
         var o = d.Ozet;
         int toplam = dagilim.Sum(x => x.Adet);

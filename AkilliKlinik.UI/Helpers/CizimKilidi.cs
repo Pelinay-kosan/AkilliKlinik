@@ -15,6 +15,12 @@ public sealed class CizimKilidi : IDisposable
     [DllImport("user32.dll")]
     private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
+    [DllImport("user32.dll")]
+    private static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
+
+    // RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW
+    private const uint RDW_TAMAMI = 0x0001 | 0x0004 | 0x0400 | 0x0080 | 0x0100;
+
     private CizimKilidi(Control? kontrol)
     {
         _kontrol = kontrol;
@@ -29,7 +35,8 @@ public sealed class CizimKilidi : IDisposable
     {
         if (_kontrol == null || _kontrol.IsDisposed) return;
         SendMessage(_kontrol.Handle, WM_SETREDRAW, (IntPtr)1, IntPtr.Zero);
-        _kontrol.Invalidate(true);
-        _kontrol.Update();
+        // Kilit sırasında eklenen alt kontroller dahil hepsini hemen ve eksiksiz yeniden çiz
+        // (yalnızca Invalidate+Update, kilit altında oluşturulan alt pencereleri yarım bırakabiliyordu).
+        RedrawWindow(_kontrol.Handle, IntPtr.Zero, IntPtr.Zero, RDW_TAMAMI);
     }
 }

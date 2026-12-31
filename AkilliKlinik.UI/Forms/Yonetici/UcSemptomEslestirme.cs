@@ -110,7 +110,7 @@ public class UcSemptomEslestirme : UcTemel
             .ToList();
 
         _liste.SuspendLayout();
-        foreach (Control c in _liste.Controls) c.Dispose();
+        foreach (Control c in _liste.Controls.Cast<Control>().ToList()) c.Dispose();
         _liste.Controls.Clear();
         // Dock=Top kontrolleri ters sırayla eklenir
         for (int i = gosterilen.Count - 1; i >= 0; i--)
@@ -242,7 +242,7 @@ public class UcSemptomEslestirme : UcTemel
     private void CiplariCiz()
     {
         _ciplar.SuspendLayout();
-        foreach (Control c in _ciplar.Controls) c.Dispose();
+        foreach (Control c in _ciplar.Controls.Cast<Control>().ToList()) c.Dispose();
         _ciplar.Controls.Clear();
         if (_ifadeler.Count == 0)
         {
@@ -262,7 +262,7 @@ public class UcSemptomEslestirme : UcTemel
     private void PoliklinikleriCiz()
     {
         _poliklinikSatirlari.SuspendLayout();
-        foreach (Control c in _poliklinikSatirlari.Controls) c.Dispose();
+        foreach (Control c in _poliklinikSatirlari.Controls.Cast<Control>().ToList()) c.Dispose();
         _poliklinikSatirlari.Controls.Clear();
         if (_eslesmeler.Count == 0)
         {

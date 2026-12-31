@@ -275,7 +275,7 @@ public class UcRandevuAl : UcTemel
     private void DoktorlariGoster(List<DoktorListeDto> doktorlar, string? poliklinik)
     {
         _doktorlar.SuspendLayout();
-        foreach (Control c in _doktorlar.Controls) c.Dispose();
+        foreach (Control c in _doktorlar.Controls.Cast<Control>().ToList()) c.Dispose();
         _doktorlar.Controls.Clear();
         _adim3.Aciklama = poliklinik == null ? "Önce poliklinik seçin" : $"{poliklinik} · {doktorlar.Count} doktor";
         _adim3.Tamam = false;
@@ -320,7 +320,7 @@ public class UcRandevuAl : UcTemel
     private void GunleriCiz()
     {
         _gunler.SuspendLayout();
-        foreach (Control c in _gunler.Controls) c.Dispose();
+        foreach (Control c in _gunler.Controls.Cast<Control>().ToList()) c.Dispose();
         _gunler.Controls.Clear();
         var son = DateTime.Today.AddDays(RandevuManager.EnFazlaIleriGun);
         for (int i = 0; i < GorunenGunSayisi(); i++)
@@ -332,6 +332,7 @@ public class UcRandevuAl : UcTemel
             _gunler.Controls.Add(cip);
         }
         _gunler.ResumeLayout();
+        _gunler.Invalidate(true);
         _adim4.Aciklama = $"{_gun.ToString("d MMMM dddd", Tr)} seçili · en fazla {RandevuManager.EnFazlaIleriGun} gün sonrası";
     }
 
@@ -342,7 +343,7 @@ public class UcRandevuAl : UcTemel
         _bekleme.Visible = false;
         _adim5.Tamam = false;
         _saatler.SuspendLayout();
-        foreach (Control c in _saatler.Controls) c.Dispose();
+        foreach (Control c in _saatler.Controls.Cast<Control>().ToList()) c.Dispose();
         _saatler.Controls.Clear();
         try
         {
@@ -392,6 +393,7 @@ public class UcRandevuAl : UcTemel
         finally
         {
             _saatler.ResumeLayout();
+            _saatler.Invalidate(true);
             OzetiGuncelle();
         }
     }

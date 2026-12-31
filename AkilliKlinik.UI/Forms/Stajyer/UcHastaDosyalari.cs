@@ -272,7 +272,7 @@ public class UcHastaDosyalari : UcTemel
             _saglik.Controls.Add(yok);
         }
         _saglik.ResumeLayout();
-        _sikayet.Text = string.IsNullOrWhiteSpace(h.SonSikayet) ? "" : $"<color=gray>Son şikâyeti:</color>  {System.Net.WebUtility.HtmlEncode(h.SonSikayet)}";
+        _sikayet.Text = string.IsNullOrWhiteSpace(h.SonSikayet) ? "" : $"<color=gray>Son şikâyeti:</color>  {h.SonSikayet.Replace("<", "‹").Replace(">", "›")}";
 
         // Muayene geçmişi
         var kartlar = new List<Control>();
